@@ -1,0 +1,29 @@
+@model Coche
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Detalles</h1>
+    <a class="btn btn-outline-danger" asp-action="Favoritos">?? Favoritos</a>
+</div>
+
+<div class="card" style="max-width: 600px;">
+    <img class="card-img-top" src="@Model.Imagen" alt="@Model.Marca @Model.Modelo" />
+    <div class="card-body">
+        <h5 class="card-title">@Model.Marca @Model.Modelo</h5>
+        <dl class="row">
+            <dt class="col-sm-4">Id</dt>
+            <dd class="col-sm-8">@Model.IdCoche</dd>
+            <dt class="col-sm-4">Marca</dt>
+            <dd class="col-sm-8">@Model.Marca</dd>
+            <dt class="col-sm-4">Modelo</dt>
+            <dd class="col-sm-8">@Model.Modelo</dd>
+        </dl>
+        <div class="d-flex gap-2">
+            <a class="btn btn-danger" asp-action="SeleccionarFavoritos" asp-route-id="@Model.IdCoche">?? Favorito</a>
+            <a class="btn btn-secondary" asp-action="Index">Volver</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+@model List<Coche>
+
+@{
+    ViewData["Title"] = "Favoritos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Favoritos</h1>
+    <a class="btn btn-outline-primary" asp-action="Index">Volver a coches</a>
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">Todavía no tienes favoritos.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+    @foreach (var coche in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <img class="card-img-top" src="@coche.Imagen" alt="@coche.Marca @coche.Modelo" />
+                <div class="card-body">
+                    <h5 class="card-title">@coche.Marca @coche.Modelo</h5>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@coche.IdCoche">Detalles</a>
+                        <a class="btn btn-outline-danger btn-sm" asp-action="DeleteFavoritos" asp-route-id="@coche.IdCoche">Quitar ??</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+}
