@@ -9,7 +9,7 @@ namespace MvcAwsElasticCache.Helpers
         {
 
             string connectionString = @"cache-coches.r6fkev.ng.0001.use1.cache.amazonaws.com:6379";
-            return ConnectionMultiplexer.Connect("connectionString");
+            return ConnectionMultiplexer.Connect(connectionString);
         });
 
 
